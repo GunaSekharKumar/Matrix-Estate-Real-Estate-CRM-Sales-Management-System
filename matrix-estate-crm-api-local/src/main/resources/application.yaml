@@ -1,0 +1,59 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: local   # ✅ IMPORTANT → will load application-local.yaml
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/matrixestate_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: 2002
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  mail:
+    enabled: true   # ✅ Real email enabled here
+    host: smtp.gmail.com
+    port: 587
+    username: uday.subtle@gmail.com
+    password: "zovl xuxb grqx risr"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true   # ✅ FIXED (must be true)
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+app:
+  jwt:
+    secret: N0ZzN2p4OThYdHhRZ2pUcFJtNTdEbEh3VUVFTWtUZ1J1NElxTmxXbA==
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: http://localhost:3000
+    allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+
+aws:
+  s3:
+    access-key: ENC(ed2Ds7moWfhy/43F2rayRAUyr9+XHT96oBlBcQXw4IDzISXLyK3lMI/sfkEV/6lt)
+    secret-key: ENC(M/87BSt48OL5advSedfyHVIikCnlApNnYlmk982On+4YO2nBf1Hec7o8GYQhuWvmNI+QbWJHZ7f79hnV71CRdA==)
+    bucket: matrixestate-assets-dev
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    com.latticematrix: INFO
